@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Feature Input Form</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 40px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: #333333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #444444;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        input[type="number"]:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result-box, .error-box {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .result-box {
+            background-color: #e7f3fe;
+            border-left: 6px solid #2196F3;
+        }
+        .error-box {
+            background-color: #fde8e8;
+            border-left: 6px solid #f44336;
+            color: #c81e1e;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border: 1px solid #e1e1e1;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Diabetes Prediction Model Inputs</h2>
+    
+    <form method="POST" action="/">
+        <div class="form-group">
+            <label for="Pregnancies">Pregnancies:</label>
+            <input type="number" id="Pregnancies" name="Pregnancies" min="0" step="1" required placeholder="e.g., 2">
+        </div>
+
+        <div class="form-group">
+            <label for="Glucose">Glucose (mg/dL):</label>
+            <input type="number" id="Glucose" name="Glucose" min="0" step="1" required placeholder="e.g., 120">
+        </div>
+
+        <div class="form-group">
+            <label for="BloodPressure">Blood Pressure (mm Hg):</label>
+            <input type="number" id="BloodPressure" name="BloodPressure" min="0" step="1" required placeholder="e.g., 70">
+        </div>
+
+        <div class="form-group">
+            <label for="SkinThickness">Skin Thickness (mm):</label>
+            <input type="number" id="SkinThickness" name="SkinThickness" min="0" step="1" required placeholder="e.g., 20">
+        </div>
+
+        <div class="form-group">
+            <label for="Insulin">Insulin ($\mu\text{U/ml}$):</label>
+            <input type="number" id="Insulin" name="Insulin" min="0" step="1" required placeholder="e.g., 80">
+        </div>
+
+        <div class="form-group">
+            <label for="BMI">BMI (Body Mass Index):</label>
+            <input type="number" id="BMI" name="BMI" min="0" step="0.1" required placeholder="e.g., 25.4">
+        </div>
+
+        <div class="form-group">
+            <label for="DiabetesPedigreeFunction">Diabetes Pedigree Function:</label>
+            <input type="number" id="DiabetesPedigreeFunction" name="DiabetesPedigreeFunction" min="0" step="0.001" required placeholder="e.g., 0.471">
+        </div>
+
+        <div class="form-group">
+            <label for="Age">Age (years):</label>
+            <input type="number" id="Age" name="Age" min="0" step="1" required placeholder="e.g., 33">
+        </div>
+
+        <button type="submit">Submit Features</button>
+    </form>
+
+    
+    {% if submitted %}
+<div class="result-box" style="border-left: 6px solid #4CAF50;">
+    <h3>Prediction Result: <span style="color: #4CAF50;">{{ prediction }}</span></h3>
+    <p>The model evaluated the following payload:</p>
+    <pre>{{ result | tojson(indent=2) }}</pre>
+</div>
+{% endif %}
+    
+
+    {% if error %}
+    <div class="error-box">
+        <strong>Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
